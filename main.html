@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>MrDarkAstaMikaelsonDPK - WhatsApp Bot</title>
+
+  <meta
+    name="description"
+    content="MrDarkAstaMikaelsonDPK - Bot WhatsApp multifonction"
+  >
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background:
+        radial-gradient(circle at top, #250000 0%, #090909 45%, #000 100%);
+      color: #fff;
+      min-height: 100vh;
+    }
+
+    /* NAVBAR */
+
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      width: 100%;
+      padding: 15px 7%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(0, 0, 0, 0.85);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255, 0, 0, 0.25);
+    }
+
+    .brand {
+      font-size: 20px;
+      font-weight: 900;
+      color: #ff1a1a;
+      letter-spacing: 1px;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 25px;
+    }
+
+    nav ul li a {
+      color: #ddd;
+      text-decoration: none;
+      transition: .3s;
+    }
+
+    nav ul li a:hover {
+      color: #ff1a1a;
+    }
+
+    /* HERO */
+
+    .hero {
+      min-height: 90vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 80px 20px;
+    }
+
+    .hero-content {
+      max-width: 850px;
+    }
+
+    .logo {
+      width: 150px;
+      height: 150px;
+      margin: auto;
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+
+      background:
+        radial-gradient(circle, #300000, #050505);
+
+      border: 3px solid #ff0000;
+
+      font-size: 45px;
+      font-weight: 900;
+
+      box-shadow:
+        0 0 20px #ff0000,
+        0 0 60px rgba(255, 0, 0, .35);
+
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% {
+        transform: scale(1);
+      }
+
+      50% {
+        transform: scale(1.05);
+      }
+    }
+
+    .hero h1 {
+      margin-top: 30px;
+      font-size: clamp(30px, 6vw, 60px);
+      font-weight: 900;
+    }
+
+    .hero h1 span {
+      color: #ff1a1a;
+    }
+
+    .hero p {
+      margin-top: 20px;
+      color: #aaa;
+      font-size: 18px;
+      line-height: 1.8;
+    }
+
+    .status {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+
+      margin-top: 25px;
+      padding: 12px 20px;
+
+      border-radius: 30px;
+      background: rgba(0, 255, 100, .08);
+      border: 1px solid rgba(0, 255, 100, .3);
+
+      color: #00ff66;
+    }
+
+    .online-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #00ff66;
+      box-shadow: 0 0 10px #00ff66;
+    }
+
+    /* BUTTONS */
+
+    .buttons {
+      margin-top: 35px;
+
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 15px 28px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: .3s;
+    }
+
+    .btn-primary {
+      background: #d00000;
+      color: white;
+    }
+
+    .btn-secondary {
+      background: #171717;
+      color: white;
+      border: 1px solid #333;
+    }
+
+    .btn:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 30px rgba(255, 0, 0, .25);
+    }
+
+    /* SECTIONS */
+
+    section {
+      padding: 90px 7%;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 50px;
+    }
+
+    .section-title h2 {
+      font-size: 35px;
+    }
+
+    .section-title span {
+      color: #ff0000;
+    }
+
+    .section-title p {
+      margin-top: 12px;
+      color: #888;
+    }
+
+    /* CARDS */
+
+    .cards {
+      max-width: 1100px;
+      margin: auto;
+
+      display: grid;
+      grid-template-columns:
+        repeat(auto-fit, minmax(220px, 1fr));
+
+      gap: 20px;
+    }
+
+    .card {
+      padding: 30px 20px;
+      background: rgba(20, 20, 20, .9);
+      border: 1px solid #222;
+      border-radius: 15px;
+      transition: .3s;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      border-color: #ff0000;
+      box-shadow: 0 10px 40px rgba(255, 0, 0, .15);
+    }
+
+    .card-icon {
+      font-size: 40px;
+      margin-bottom: 18px;
+    }
+
+    .card h3 {
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      color: #888;
+      line-height: 1.6;
+    }
+
+    /* COMMANDS */
+
+    .commands {
+      max-width: 900px;
+      margin: auto;
+    }
+
+    .command {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+
+      padding: 18px 20px;
+      margin-bottom: 12px;
+
+      background: #111;
+      border: 1px solid #222;
+      border-radius: 10px;
+    }
+
+    .command code {
+      color: #ff3333;
+      font-weight: bold;
+    }
+
+    .command span {
+      color: #777;
+    }
+
+    /* STATS */
+
+    .stats {
+      max-width: 1000px;
+      margin: auto;
+
+      display: grid;
+      grid-template-columns:
+        repeat(auto-fit, minmax(200px, 1fr));
+
+      gap: 20px;
+    }
+
+    .stat {
+      text-align: center;
+      padding: 30px;
+      background: #111;
+      border-radius: 15px;
+      border: 1px solid #222;
+    }
+
+    .stat h3 {
+      font-size: 40px;
+      color: #ff0000;
+    }
+
+    .stat p {
+      color: #888;
+      margin-top: 8px;
+    }
+
+    /* PREMIUM */
+
+    .premium {
+      max-width: 900px;
+      margin: auto;
+      padding: 45px 25px;
+
+      text-align: center;
+
+      background:
+        linear-gradient(
+          145deg,
+          #210000,
+          #090909
+        );
+
+      border: 1px solid #770000;
+      border-radius: 20px;
+    }
+
+    .premium h2 {
+      font-size: 35px;
+    }
+
+    .premium p {
+      color: #999;
+      margin: 15px auto;
+      max-width: 650px;
+      line-height: 1.7;
+    }
+
+    .premium ul {
+      list-style: none;
+      margin: 25px 0;
+      line-height: 2;
+      color: #ddd;
+    }
+
+    /* ABOUT */
+
+    .about {
+      max-width: 900px;
+      margin: auto;
+      text-align: center;
+    }
+
+    .about p {
+      color: #999;
+      line-height: 2;
+      font-size: 16px;
+    }
+
+    /* FOOTER */
+
+    footer {
+      padding: 50px 20px;
+      text-align: center;
+      background: #050505;
+      border-top: 1px solid #1b1b1b;
+    }
+
+    footer h3 {
+      color: #ff0000;
+      margin-bottom: 12px;
+    }
+
+    footer p {
+      color: #666;
+      line-height: 1.8;
+    }
+
+    .copyright {
+      margin-top: 25px;
+      font-size: 13px;
+      color: #444;
+    }
+
+    /* MOBILE */
+
+    @media (max-width: 700px) {
+
+      nav {
+        padding: 15px 20px;
+      }
+
+      nav ul {
+        display: none;
+      }
+
+      .hero {
+        min-height: 85vh;
+      }
+
+      section {
+        padding: 65px 20px;
+      }
+
+      .hero p {
+        font-size: 15px;
+      }
+
+      .command {
+        gap: 10px;
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVIGATION -->
+
+  <nav>
+
+    <div class="brand">
+      DPK BOT
+    </div>
+
+    <ul>
+      <li>
+        <a href="#accueil">Accueil</a>
+      </li>
+
+      <li>
+        <a href="#fonctionnalites">
+          Fonctionnalités
+        </a>
+      </li>
+
+      <li>
+        <a href="#commandes">
+          Commandes
+        </a>
+      </li>
+
+      <li>
+        <a href="#premium">
+          Premium
+        </a>
+      </li>
+
+      <li>
+        <a href="#contact">
+          Contact
+        </a>
+      </li>
+    </ul>
+
+  </nav>
+
+
+  <!-- HERO -->
+
+  <section class="hero" id="accueil">
+
+    <div class="hero-content">
+
+      <div class="logo">
+        DPK
+      </div>
+
+      <h1>
+        MrDark<span>Asta</span>MikaelsonDPK
+      </h1>
+
+      <p>
+        Bienvenue sur la plateforme officielle de
+        <strong>MrDarkAstaMikaelsonDPK</strong>.
+        Un bot WhatsApp multifonction conçu pour
+        simplifier vos conversations et automatiser
+        différentes tâches.
+      </p>
+
+      <div class="status">
+
+        <span class="online-dot"></span>
+
+        BOT EN LIGNE
+
+      </div>
+
+      <div class="buttons">
+
+        <a
+          href="/pair"
+          class="btn btn-primary"
+        >
+          🔗 Connecter WhatsApp
+        </a>
+
+        <a
+          href="#commandes"
+          class="btn btn-secondary"
+        >
+          🤖 Voir les commandes
+        </a>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- FONCTIONNALITÉS -->
+
+  <section id="fonctionnalites">
+
+    <div class="section-title">
+
+      <h2>
+        Fonctionnalités <span>du Bot</span>
+      </h2>
+
+      <p>
+        Découvrez quelques fonctionnalités disponibles.
+      </p>
+
+    </div>
+
+
+    <div class="cards">
+
+      <div class="card">
+
+        <div class="card-icon">
+          🤖
+        </div>
+
+        <h3>
+          Bot WhatsApp
+        </h3>
+
+        <p>
+          Un système automatisé permettant
+          d'utiliser différentes commandes
+          directement depuis WhatsApp.
+        </p>
+
+      </div>
+
+
+      <div class="card">
+
+        <div class="card-icon">
+          🔗
+        </div>
+
+        <h3>
+          Connexion
+        </h3>
+
+        <p>
+          Connectez facilement votre compte
+          WhatsApp au système du bot.
+        </p>
+
+      </div>
+
+
+      <div class="card">
+
+        <div class="card-icon">
+          👑
+        </div>
+
+        <h3>
+          Système Premium
+        </h3>
+
+        <p>
+          Gestion des utilisateurs Premium
+          grâce au fichier premium.json.
+        </p>
+
+      </div>
+
+
+      <div class="card">
+
+        <div class="card-icon">
+          ⚡
+        </div>
+
+        <h3>
+          Rapide
+        </h3>
+
+        <p>
+          Une structure légère permettant
+          au bot de répondre rapidement
+          aux commandes.
+        </p>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- STATISTIQUES -->
+
+  <section>
+
+    <div class="section-title">
+
+      <h2>
+        Statistiques
+      </h2>
+
+      <p>
+        Informations générales du système.
+      </p>
+
+    </div>
+
+
+    <div class="stats">
+
+      <div class="stat">
+
+        <h3>
+          24/7
+        </h3>
+
+        <p>
+          Disponibilité
+        </p>
+
+      </div>
+
+
+      <div class="stat">
+
+        <h3>
+          100+
+        </h3>
+
+        <p>
+          Commandes possibles
+        </p>
+
+      </div>
+
+
+      <div class="stat">
+
+        <h3>
+          ⚡
+        </h3>
+
+        <p>
+          Réponse rapide
+        </p>
+
+      </div>
+
+
+      <div class="stat">
+
+        <h3>
+          DPK
+        </h3>
+
+        <p>
+          Système officiel
+        </p>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- COMMANDES -->
+
+  <section id="commandes">
+
+    <div class="section-title">
+
+      <h2>
+        Commandes <span>du Bot</span>
+      </h2>
+
+      <p>
+        Utilisez le préfixe / avant les commandes.
+      </p>
+
+    </div>
+
+
+    <div class="commands">
+
+      <div class="command">
+
+        <code>/menu</code>
+
+        <span>
+          Afficher le menu principal
+        </span>
+
+      </div>
+
+
+      <div class="command">
+
+        <code>/ping</code>
+
+        <span>
+          Vérifier si le bot fonctionne
+        </span>
+
+      </div>
+
+
+      <div class="command">
+
+        <code>/premium</code>
+
+        <span>
+          Vérifier votre statut Premium
+        </span>
+
+      </div>
+
+
+      <div class="command">
+
+        <code>/owner</code>
+
+        <span>
+          Afficher les informations du propriétaire
+        </span>
+
+      </div>
+
+
+      <div class="command">
+
+        <code>/help</code>
+
+        <span>
+          Afficher l'aide du bot
+        </span>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- PREMIUM -->
+
+  <section id="premium">
+
+    <div class="premium">
+
+      <h2>
+        👑 Système Premium
+      </h2>
+
+      <p>
+        Le système Premium permet de gérer
+        les utilisateurs ayant accès aux
+        fonctionnalités réservées.
+      </p>
+
+      <ul>
+
+        <li>
+          ✅ Accès aux fonctionnalités Premium
+        </li>
+
+        <li>
+          ✅ Gestion des utilisateurs
+        </li>
+
+        <li>
+          ✅ Système simple et rapide
+        </li>
+
+        <li>
+          ✅ Gestion avec premium.json
+        </li>
+
+      </ul>
+
+      <a
+        href="/premium"
+        class="btn btn-primary"
+      >
+        👑 Informations Premium
+      </a>
+
+    </div>
+
+  </section>
+
+
+  <!-- À PROPOS -->
+
+  <section>
+
+    <div class="section-title">
+
+      <h2>
+        À propos du <span>Bot</span>
+      </h2>
+
+    </div>
+
+    <div class="about">
+
+      <p>
+        <strong>MrDarkAstaMikaelsonDPK</strong>
+        est un projet de bot WhatsApp destiné
+        à proposer une expérience simple,
+        rapide et moderne.
+
+        Le projet utilise une architecture
+        permettant d'ajouter progressivement
+        de nouvelles commandes et fonctionnalités.
+
+        Cette page sert de portail principal
+        pour accéder aux différents services
+        du bot.
+      </p>
+
+    </div>
+
+  </section>
+
+
+  <!-- CONTACT -->
+
+  <section id="contact">
+
+    <div class="section-title">
+
+      <h2>
+        Contact
+      </h2>
+
+      <p>
+        Besoin d'aide avec le bot ?
+      </p>
+
+    </div>
+
+    <div class="cards">
+
+      <div class="card">
+
+        <div class="card-icon">
+          💬
+        </div>
+
+        <h3>
+          WhatsApp
+        </h3>
+
+        <p>
+          Utilisez le système de connexion
+          WhatsApp pour commencer.
+        </p>
+
+      </div>
+
+
+      <div class="card">
+
+        <div class="card-icon">
+          🤖
+        </div>
+
+        <h3>
+          Support Bot
+        </h3>
+
+        <p>
+          Consultez le menu du bot pour
+          connaître les commandes disponibles.
+        </p>
+
+      </div>
+
+
+      <div class="card">
+
+        <div class="card-icon">
+          👑
+        </div>
+
+        <h3>
+          Administrateur
+        </h3>
+
+        <p>
+          Pour les fonctionnalités
+          administratives, contactez le propriétaire.
+        </p>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- FOOTER -->
+
+  <footer>
+
+    <h3>
+      MrDarkAstaMikaelsonDPK
+    </h3>
+
+    <p>
+      WhatsApp Multifunction Bot
+    </p>
+
+    <p>
+      Développé pour la communauté DPK.
+    </p>
+
+    <div class="copyright">
+
+      © 2026 MrDarkAstaMikaelsonDPK —
+      Tous droits réservés.
+
+    </div>
+
+  </footer>
+
+
+  <!-- SCRIPT -->
+
+  <script>
+
+    console.log(
+      "MrDarkAstaMikaelsonDPK - Interface chargée avec succès."
+    );
+
+    // Vérification simple de l'état du serveur
+    async function checkStatus() {
+
+      try {
+
+        const response =
+          await fetch("/");
+
+        if (response.ok) {
+
+          console.log(
+            "✅ Serveur accessible."
+          );
+
+        }
+
+      } catch (error) {
+
+        console.log(
+          "⚠️ Impossible de vérifier le serveur."
+        );
+
+      }
+
+    }
+
+    checkStatus();
+
+  </script>
+
+</body>
+</html>

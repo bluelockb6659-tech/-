@@ -1,0 +1,11 @@
+{
+  "admins": [],
+  "owner": {
+    "name": "MrDarkAstaMikaelson",
+    "id": ""
+  },
+  "settings": {
+    "adminOnly": true,
+    "maintenance": false
+  }
+}

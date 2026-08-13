@@ -1,0 +1,15 @@
+{
+  "name": "mrdarkastamikaelsondpk",
+  "version": "1.0.0",
+  "description": "Bot WhatsApp automatisé MrDarkAstaMikaelsonDPK",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "dependencies": {
+    "@whiskeysockets/baileys": "^6.6.0",
+    "dotenv": "^16.4.5"
+  },
+  "author": "Asta",
+  "license": "ISC"
+}
